@@ -1,0 +1,4 @@
+# Preview renders live outside this repo (../bundles/MikeDominic92/); keep local noise out too.
+*.log
+.DS_Store
+readme-preview-*.png
