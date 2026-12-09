@@ -17,7 +17,7 @@ Each system runs in a browser on synthetic data (seed 20261207) with no login, a
 | Solutions engineering and SAML, SCIM, webhook diagnostics | **OnboardBridge** | `50/50` golden evals · 0.00% PII leak · 100% fault accuracy | [Live Demo](https://onboardbridge-flagship-26.netlify.app/) · [Code](https://github.com/MikeDominic92/onboard-bridge-workbench) · [Decisions](https://github.com/MikeDominic92/onboard-bridge-workbench/blob/main/docs/DECISIONS.md) |
 | IAM governance, policy-as-code, and continuous assurance | **AegisJIT** | `60/60` golden evals · 0.00% wildcard leak · SHA-256 chain | [Live Demo](https://aegisjit-flagship-26.netlify.app/) · [Code](https://github.com/MikeDominic92/agentic-iam-grc-control-plane) · [Decisions](https://github.com/MikeDominic92/agentic-iam-grc-control-plane/blob/main/docs/DECISIONS.md) |
 | People AI operations and pre-prompt privacy firewalls | **GuardFlow** | `50/50` security evals · 1.00 PII recall · 0.00 unauth writes | [Live Demo](https://guardflow-ops-preview.netlify.app/) · [Code](https://github.com/MikeDominic92/people-ops-mcp-orchestrator) · [Decisions](https://github.com/MikeDominic92/people-ops-mcp-orchestrator/blob/main/docs/DECISIONS.md) |
-| Third-party vendor risk and evidence-grounded GRC | **VendorAuditAI** | `30/30` synthetic packets · 0% unquoted met · deterministic risk | [Live Demo](https://vendor-audit-ai.netlify.app/) · [Code](https://github.com/MikeDominic92/vendor-audit-evidence-pipeline) · [Decisions](https://github.com/MikeDominic92/vendor-audit-evidence-pipeline/blob/main/docs/DECISIONS.md) |
+| Third-party vendor risk and evidence-grounded GRC | **VendorAuditAI** | `30/30` synthetic packets · 0% unquoted met · deterministic risk | [Live Demo](https://vendorauditai-flagship-26.netlify.app/) · [Code](https://github.com/MikeDominic92/vendor-audit-evidence-pipeline) · [Decisions](https://github.com/MikeDominic92/vendor-audit-evidence-pipeline/blob/main/docs/DECISIONS.md) |
 | LLM gateway telemetry, SSE streaming, and calibration | **GatewayPulse** | `50/50` golden evals · 0.00% secret leak · 100% policy check | [Live Demo](https://gatewaypulse-eval-observatory.netlify.app/) · [Code](https://github.com/MikeDominic92/gateway-pulse-eval-observatory) · [Decisions](https://github.com/MikeDominic92/gateway-pulse-eval-observatory/blob/main/docs/DECISIONS.md) |
 
 Total: `296/296` eval checks across the six systems, `0.00%` secret, PII, and wildcard leaks.
@@ -32,4 +32,4 @@ Total: `296/296` eval checks across the six systems, `0.00%` secret, PII, and wi
 
 **Education:** Western Governors University (WGU): B.S. in Cybersecurity and Information Assurance (In Progress)
 
-[Portfolio Hub](https://mikedominic-portfolio.netlify.app) · [Email](mailto:MDCheung92@gmail.com) · <sup>Last verified: 2026-12-09</sup>
+[Portfolio Hub](https://mikedominic-portfolio-26.netlify.app) · [Email](mailto:MDCheung92@gmail.com) · <sup>Last verified: 2026-12-09</sup>

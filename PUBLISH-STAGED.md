@@ -31,7 +31,7 @@ gh api -X PATCH /user \
   -f name='Michael Hoang' \
   -f location='Philadelphia, PA (Remote US)' \
   -f company='' \
-  -f blog='https://mikedominic-portfolio.netlify.app'
+  -f blog='https://mikedominic-portfolio-26.netlify.app'
 ```
 
 ## 4. Pin the six flagship repositories
