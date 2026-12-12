@@ -1,6 +1,10 @@
 # Michael Hoang: Support Engineering, Solutions Engineering, and AI Security Operations
 
-I have spent 10+ years in B2B technical support, holding 99% CSAT and 100% SLA on 35 to 50 complex tickets a week. A human-gated drafting workflow I run keeps a 47% zero-edit rate across 122 live tickets with 3 reopened. I hold 10 active cloud and IAM certifications, and I run a 1,170-run LLM evaluation lab scored at BSS 0.708. Philadelphia, PA (Remote US).
+I investigate silent integration failures and performance bottlenecks in B2B software. For root cause analysis (RCA), I compare records and timings at each handoff to find where data went missing or a request stalled.
+
+I have 10+ years in technical support, handling 35 to 50 complex tickets a week with 99% CSAT and 100% SLA compliance. My drafting workflow requires human review and achieved a 47% zero-edit rate across 122 live tickets, with 3 reopened.
+
+My LLM evaluation lab recorded BSS 0.708 across 1,170 runs. I hold 10 active cloud and IAM certifications and work remotely from Philadelphia, PA.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./docs/systems-dark.png">
@@ -9,18 +13,20 @@ I have spent 10+ years in B2B technical support, holding 99% CSAT and 100% SLA o
 
 ## Competency Proof Table
 
-Each system runs in a browser on synthetic data (seed 20261207) with no login, and ships a deterministic eval suite. The counts below are checked against one `claims.json` on every CI run.
+In the ResolveGraph demo, Store 214’s feed reports 331 units, but the dashboard shows 265. Run the SQL query to see why. Five events never made it to ETL and four arrived malformed.
 
-| Domain | System | Verified proof | Links |
+All six demos run in your browser without a login. Each uses deterministic checks on synthetic data (seed `20261207`), so you can reproduce the same fault and see which check caught it. CI verifies the results below against `claims.json`.
+
+| System | How it isolates the fault | Verified proof | Links |
 |---|---|---|---|
-| Support engineering and SQL root cause analysis | **ResolveGraph** | `56/56` golden evals · 0.00 leak · BSS 0.9619 | [Live Demo](https://resolvegraph-flagship-26.netlify.app/) · [Code](https://github.com/MikeDominic92/triage-sql-knowledge-plane) · [Decisions](https://github.com/MikeDominic92/triage-sql-knowledge-plane/blob/main/docs/DECISIONS.md) |
-| Solutions engineering and SAML, SCIM, webhook diagnostics | **OnboardBridge** | `50/50` golden evals · 0.00% PII leak · 100% fault accuracy | [Live Demo](https://onboardbridge-flagship-26.netlify.app/) · [Code](https://github.com/MikeDominic92/onboard-bridge-workbench) · [Decisions](https://github.com/MikeDominic92/onboard-bridge-workbench/blob/main/docs/DECISIONS.md) |
-| IAM governance, policy-as-code, and continuous assurance | **AegisJIT** | `60/60` golden evals · 0.00% wildcard leak · SHA-256 chain | [Live Demo](https://aegisjit-flagship-26.netlify.app/) · [Code](https://github.com/MikeDominic92/agentic-iam-grc-control-plane) · [Decisions](https://github.com/MikeDominic92/agentic-iam-grc-control-plane/blob/main/docs/DECISIONS.md) |
-| People AI operations and pre-prompt privacy firewalls | **GuardFlow** | `50/50` security evals · 1.00 PII recall · 0.00 unauth writes | [Live Demo](https://guardflow-ops-preview.netlify.app/) · [Code](https://github.com/MikeDominic92/people-ops-mcp-orchestrator) · [Decisions](https://github.com/MikeDominic92/people-ops-mcp-orchestrator/blob/main/docs/DECISIONS.md) |
-| Third-party vendor risk and evidence-grounded GRC | **VendorAuditAI** | `30/30` synthetic packets · 0% unquoted met · deterministic risk | [Live Demo](https://vendorauditai-flagship-26.netlify.app/) · [Code](https://github.com/MikeDominic92/vendor-audit-evidence-pipeline) · [Decisions](https://github.com/MikeDominic92/vendor-audit-evidence-pipeline/blob/main/docs/DECISIONS.md) |
-| LLM gateway telemetry, SSE streaming, and calibration | **GatewayPulse** | `50/50` golden evals · 0.00% secret leak · 100% policy check | [Live Demo](https://gatewaypulse-eval-observatory.netlify.app/) · [Code](https://github.com/MikeDominic92/gateway-pulse-eval-observatory) · [Decisions](https://github.com/MikeDominic92/gateway-pulse-eval-observatory/blob/main/docs/DECISIONS.md) |
+| **ResolveGraph** | Uses SQL to locate missing rows in the source feed, ETL mapping, or application. | `56/56` golden evals · 0.00 leak · BSS 0.9619 | [Live Demo](https://resolvegraph-flagship-26.netlify.app/) · [Code](https://github.com/MikeDominic92/triage-sql-knowledge-plane) · [Decisions](https://github.com/MikeDominic92/triage-sql-knowledge-plane/blob/main/docs/DECISIONS.md) |
+| **OnboardBridge** | Checks SAML certificates, SCIM conflicts, and webhook signatures to pinpoint failed integrations. | `50/50` golden evals · 0.00% PII leak · 100% fault accuracy | [Live Demo](https://onboardbridge-flagship-26.netlify.app/) · [Code](https://github.com/MikeDominic92/onboard-bridge-workbench) · [Decisions](https://github.com/MikeDominic92/onboard-bridge-workbench/blob/main/docs/DECISIONS.md) |
+| **AegisJIT** | Identifies the IAM policy statement and rule that block a wildcard grant. | `60/60` golden evals · 0.00% wildcard leak · SHA-256 chain | [Live Demo](https://aegisjit-flagship-26.netlify.app/) · [Code](https://github.com/MikeDominic92/agentic-iam-grc-control-plane) · [Decisions](https://github.com/MikeDominic92/agentic-iam-grc-control-plane/blob/main/docs/DECISIONS.md) |
+| **GuardFlow** | Detects PII in HR notes and shows which fields it removed from the prompt. | `50/50` security evals · 1.00 PII recall · 0.00 unauth writes | [Live Demo](https://guardflow-ops-preview.netlify.app/) · [Code](https://github.com/MikeDominic92/people-ops-mcp-orchestrator) · [Decisions](https://github.com/MikeDominic92/people-ops-mcp-orchestrator/blob/main/docs/DECISIONS.md) |
+| **VendorAuditAI** | Rejects a control marked “met” if the quoted evidence is missing from the vendor’s documents. | `30/30` synthetic packets · 0% unquoted met · deterministic risk | [Live Demo](https://vendorauditai-flagship-26.netlify.app/) · [Code](https://github.com/MikeDominic92/vendor-audit-evidence-pipeline) · [Decisions](https://github.com/MikeDominic92/vendor-audit-evidence-pipeline/blob/main/docs/DECISIONS.md) |
+| **GatewayPulse** | Uses token timings and stream errors to trace LLM stalls to the client, gateway, or provider. | `50/50` golden evals · 0.00% secret leak · 100% policy check | [Live Demo](https://gatewaypulse-eval-observatory.netlify.app/) · [Code](https://github.com/MikeDominic92/gateway-pulse-eval-observatory) · [Decisions](https://github.com/MikeDominic92/gateway-pulse-eval-observatory/blob/main/docs/DECISIONS.md) |
 
-Total: `296/296` eval checks across the six systems, `0.00%` secret, PII, and wildcard leaks.
+Across all six systems, `296/296` checks passed with `0.00%` secret, PII, and wildcard leaks.
 
 ## Active Cloud and IAM Certifications (10)
 
@@ -32,4 +38,4 @@ Total: `296/296` eval checks across the six systems, `0.00%` secret, PII, and wi
 
 **Education:** Western Governors University (WGU): B.S. in Cybersecurity and Information Assurance (In Progress)
 
-[Portfolio Hub](https://mikedominic-portfolio-26.netlify.app) · [Email](mailto:MDCheung92@gmail.com) · <sup>Last verified: 2026-12-09</sup>
+[Portfolio Hub](https://mikedominic-portfolio-26.netlify.app) · [KOPAI Consulting](https://kopai.netlify.app/) · [Email](mailto:MDCheung92@gmail.com) · <sup>Last verified: 2026-12-09</sup>
