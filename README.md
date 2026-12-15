@@ -38,4 +38,4 @@ Across all six systems, `296/296` checks passed with `0.00%` secret, PII, and wi
 
 **Education:** Western Governors University (WGU): B.S. in Cybersecurity and Information Assurance (In Progress)
 
-[Portfolio Hub](https://mikedominic-portfolio-26.netlify.app) · [KOPAI Consulting](https://kopai.netlify.app/) · [Email](mailto:MDCheung92@gmail.com) · <sup>Last verified: 2026-12-12</sup>
+[Portfolio Hub](https://mikedominic-portfolio-26.netlify.app) · [KOPAI Consulting](https://kopai.netlify.app/) · [Email](mailto:dommhoang.ai@gmail.com) · <sup>Last verified: 2026-12-12</sup>
